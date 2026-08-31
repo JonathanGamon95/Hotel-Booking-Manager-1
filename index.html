@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Login</title>
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+
+<body>
+    <div class="login-card" role="main" aria-label="Inicio de sesión">
+
+        <!-- Icono usuario (SVG minimal) -->
+        <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+        </div>
+
+        <p class="footer-copy" style="padding: 32px;">ingresa tu Nombre y Apellido</p>
+
+        <!-- Formulario -->
+        <form class="login-form" id="loginForm" novalidate>
+            <div class="input-group">
+                <!-- <label for="nombre">Nombre</label> -->
+                <input type="text" id="nombre" placeholder="Tu nombre" autocomplete="given-name" required>
+            </div>
+            <div class="input-group">
+                <!-- <label for="apellido">Apellido</label> -->
+                <input type="text" id="apellido" placeholder="Tu apellido" autocomplete="family-name" required>
+            </div>
+
+            <!-- mensaje de error dinámico -->
+            <div class="error-message" id="errorMsg">✧ Ambos campos son necesarios</div>
+
+            <!-- barra de carga -->
+            <div class="loader-wrapper" id="loaderWrapper">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">
+                <span>Iniciar sesión</span>
+            </button>
+        </form>
+
+        <!-- Copyright (marca de agua) -->
+        <div class="footer-copy">© 2026 Gestion de Recervas · Jonathan Gamon</div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>

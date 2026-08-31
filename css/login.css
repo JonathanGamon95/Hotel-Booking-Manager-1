@@ -1,0 +1,261 @@
+/* ===== RESET / BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #f5f7fa;
+    /* color de fondo (secundario) */
+    padding: 1.5rem;
+    margin: 0;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.login-card {
+    max-width: 420px;
+    width: 100%;
+    background: #ffffff;
+    /* fondo principal (color 1) */
+    border-radius: 2rem;
+    padding: 2.5rem 2rem 1.8rem;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1), 0 6px 18px rgba(0, 0, 0, 0.02);
+    text-align: center;
+    transition: box-shadow 0.2s ease;
+    animation: fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ===== ANIMACIÓN FADE-IN ===== */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== ICONO USUARIO ===== */
+.avatar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.8rem;
+}
+
+.avatar svg {
+    width: 80px;
+    height: 80px;
+    color: #1e293b;
+    /* color de acento principal (texto fuerte) */
+    transition: transform 0.25s ease;
+}
+
+.avatar svg:hover {
+    transform: scale(1.02);
+}
+
+/* ===== FORMULARIO ===== */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #64748b;
+    /* color secundario para etiquetas */
+    margin-bottom: 0.25rem;
+    padding-left: 0.25rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    border: 1.5px solid #e2e8f0;
+    /* borde suave */
+    border-radius: 60px;
+    background: #fafbfc;
+    transition: border 0.2s ease, box-shadow 0.15s ease;
+    outline: none;
+    color: #0f172a;
+    font-weight: 450;
+}
+
+.input-group input:focus {
+    border-color: #1e293b;
+    /* acento oscuro */
+    box-shadow: 0 0 0 4px rgba(30, 41, 59, 0.08);
+    background: #ffffff;
+}
+
+.input-group input::placeholder {
+    color: #b0b8c4;
+    font-weight: 300;
+    font-size: 0.95rem;
+}
+
+/* ===== BOTÓN ===== */
+.btn-login {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    margin-top: 0.5rem;
+    background: #1e293b;
+    /* color principal (acento) */
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.6rem;
+}
+
+.btn-login:hover:not(:disabled) {
+    background: #0f172a;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15);
+    transform: scale(1.01);
+}
+
+.btn-login:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-login:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+    background: #334155;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ===== BARRA / INDICADOR DE CARGA ===== */
+.loader-wrapper {
+    width: 100%;
+    height: 4px;
+    background: #e9edf2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0.2rem 0 0.2rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    visibility: hidden;
+}
+
+.loader-wrapper.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-bar {
+    height: 100%;
+    width: 0%;
+    background: #1e293b;
+    /* mismo que botón */
+    border-radius: 20px;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== MENSAJE DE ERROR ===== */
+.error-message {
+    color: #b91c1c;
+    /* rojo sutil para error (color 4) */
+    background: #fee2e2;
+    padding: 0.6rem 0.8rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 450;
+    margin: 0.2rem 0 0.2rem;
+    display: none;
+    transition: opacity 0.2s;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* ===== COPYRIGHT (marca de agua) ===== */
+.footer-copy {
+    margin-top: 2.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    color: #1e293b;
+    /* color sutil, como marca de agua */
+    font-weight: 350;
+    border-top: 1px solid #edf2f7;
+    padding-top: 1.5rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 2rem 1.25rem 1.5rem;
+        border-radius: 1.8rem;
+    }
+
+    .avatar svg {
+        width: 70px;
+        height: 70px;
+    }
+
+    .input-group input {
+        padding: 0.8rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-login {
+        font-size: 1rem;
+        min-height: 3.2rem;
+        padding: 0.7rem 1rem;
+    }
+
+    .footer-copy {
+        font-size: 0.6rem;
+        padding-top: 1.2rem;
+        margin-top: 1.8rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-card {
+        padding: 1.5rem 1rem 1.2rem;
+    }
+
+    .avatar svg {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* ===== UTILIDAD ===== */
+.hidden {
+    display: none !important;
+}
