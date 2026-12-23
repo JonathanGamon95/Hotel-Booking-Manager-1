@@ -16,11 +16,14 @@ hotel-manager/
 │   ├── modal.css
 │   └── responsive.css
 ├── js/
+│   ├── change-of-sections.js
 │   ├── login.js
 │   ├── rooms.js
 │   ├── storage.js
 │   ├── modal.js
 │   ├── search.js
+│   ├── section-guests.js
+│   ├── user.js
 │   └── welcome-modal.js
 ├── assets/
 │   ├── icons/
