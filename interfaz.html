@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/table.css">
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="./css/section-guests.css">
 </head>
 
 <body>
@@ -37,7 +38,7 @@
         <div class="app-container">
 
             <!-- =====================================================
-            1. SIDEBAR
+             SIDEBAR
             ===================================================== -->
             <aside class="sidebar" id="sidebar">
                 <div>
@@ -47,15 +48,17 @@
                     </div>
 
                     <ul class="nav-menu">
-                        <!-- <li class="nav-item">
+                        <li class="nav-item" onclick="alert('Sección en desarrollo'); return false;">
                             <a href="#"><i data-lucide="layout-dashboard"></i> Dashboard</a>
-                        </li> -->
-                        <li class="nav-item active">
+                        </li>
+
+                        <li class="nav-item active" data-target="content_rooms" onclick="changeSectionPanelsup('Habitaciones')">
                             <a href="#"><i data-lucide="bed-double"></i> Habitaciones</a>
                         </li>
-                        <!-- <li class="nav-item">
-                            <a href="#"><i data-lucide="settings"></i> Configuración</a>
-                        </li> -->
+
+                        <li class="nav-item" data-target="content_guests" onclick="changeSectionPanelsup('Huéspedes')">
+                            <a href="#"><i data-lucide="users-round""></i> Huéspedes</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -71,27 +74,29 @@
             ===================================================== -->
             <div class="main-wrapper">
 
-                <!-- 2. HEADER -->
-                <header class="header">
-                    <div class="header-title">
-                        <h1>Habitaciones</h1>
-                        <p>Panel de administración</p>
-                    </div>
+            <!-- 2. HEADER -->
+                           <header class="header">
+                               <div class="header-title">
+                                   <h1 id="section_selected">Habitaciones</h1>
+                                   <p>Panel de administración</p>
+                               </div>
 
-                    <div class="user-profile">
-                        <div class="user-info">
-                            <span class="user-name">Usuario</span>
-                            <span class="user-role">Usuario</span>
-                        </div>
-                        <div class="avatar">JG</div>
-                    </div>
-                </header>
+                               <div class="user-profile">
+                                   <div class="user-info">
+                                       <span class="user-name">Usuario</span>
+                                       <span class="user-role">Usuario</span>
+                                   </div>
+                                   <div class="avatar">JG</div>
+                               </div>
+                           </header>
 
 
-                <!-- MAIN CONTENT AREA -->
-                <main class="content">
+                <!-- CONTENT ROOMS -->
+                <main id="content_rooms" class="content">
 
-                    <!-- 3. DASHBOARD METRIC CARDS -->
+                    <h1 class="page-title">Gestión de reservas</h1>
+
+                    <!--  DASHBOARD METRIC CARDS -->
                     <section class="metrics-grid">
 
                         <div class="card">
@@ -138,8 +143,7 @@
 
 
 
-                    <!-- 4. BARRA DE ACCIONES -->
-                    <!-- En index.html, dentro de section.actions-bar -->
+                    <!-- BARRA DE ACCIONES -->
                     <section class="actions-bar">
                         <div class="search-box" style="position: relative;">
 
@@ -152,12 +156,12 @@
                         </div>
 
                         <button class="btn-primary" id="addRoomsAutomatic">
-                            <i data-lucide="plus" style="width: 18px; height: 18px;"></i> agregar habitaciones
+                            <i data-lucide="plus" style="width: 18px; height: 18px;"></i> Cargar habitaciones
                             <!--boton agregar habitaciones-->
                         </button>
                     </section>
 
-                    <!-- 5. TABLA DE HABITACIONES -->
+                    <!-- 1. TABLA DE HABITACIONES -->
                     <section class="table-container">
                         <div class="table-wrapper">
                             <table>
@@ -174,15 +178,132 @@
                                 </thead>
 
                                 <tbody>
-                                    <!-- almacenamientos de huesped -->
+                                    <!-- almacenamientos de huesped editables-->
                                 </tbody>
                             </table>
                         </div>
                     </section>
-
                 </main>
+
+
+
+
+
+                <!--2. SECCION HUESPEDES -->
+
+                <section id="content_guests" class="content section-hidden guests-page">
+
+
+                  <h1 class="page-title">Gestión de huéspedes</h1>
+
+                  <p class="subtitle">
+                    consulta la información de los huéspedes registrados en el sistema.
+                  </p>
+
+                  <!-- TOOLBAR -->
+                  <div class="toolbar">
+
+                      <div class="guest-search-box">
+                        <span>⌕</span>
+                        <input
+                          type="text"
+                          id="searchInput_2"
+                          placeholder="Buscar huésped..."
+                          oninput="currentPage=1; renderTable()">
+                      </div>
+
+                      <select class="filter" id="typeFilter"
+                        onchange="currentPage=1; renderTable()">
+                        <option value="">Tipo de reserva</option>
+                        <option value="Reserva estándar">Reserva estándar</option>
+                        <option value="Reserva con desayuno">Reserva con desayuno</option>
+                        <option value="Reserva con pensión completa">Reserva con pensión completa</option>
+                      </select>
+
+
+                    </div>
+
+                  <!-- TABLE -->
+                  <div class="guest-table-container">
+
+                    <div class="guest-table-wrapper">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Huésped</th>
+                            <th>Habitantes</th>
+                            <th>Tipo de reserva</th>
+                            <th style="text-align:center">Acciones</th>
+                          </tr>
+                        </thead>
+
+                        <tbody id="guestTable">
+
+                          <!--
+                          -- estructura fila huesped --
+                          <tr>
+                            <td>
+                              <div class="guest">
+                                <div class="guest-avatar" style="background:#d9f3f0;color:#08756c">
+                                  AT
+                                </div>
+                                <div>
+                                  <div class="guest-name">Ana Torres</div>
+                                  <div class="guest-email">ana.torres@hotel.com</div>
+                                </div>
+                              </div>
+                            </td>
+
+                            <td>
+                              <div class="companions">
+                                <span>♧</span>
+                                2
+                              </div>
+                            </td>
+
+                            <td>
+                              <span class="guest-badge familiar">Familiar</span>
+                            </td>
+
+                            <td>
+                              <div class="actions">
+                                <button class="guest-action-btn" title="Ver huésped" onclick="viewGuest(6)">◎</button>
+                                <button class="guest-action-btn" title="Editar huésped" onclick="editGuest(6)">✎</button>
+                                <button class="guest-action-btn delete" title="Eliminar huésped" onclick="deleteGuest(6)">♜</button>
+                              </div>
+                            </td>
+                          </tr>-->
+
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <!-- TABLE FOOTER -->
+                    <div class="table-footer">
+                      <span id="resultsInfo">Mostrando 1–6 de 8 huéspedes</span>
+
+                      <div class="pagination" id="pagination">
+                        <button onclick="changePage(0)" disabled>‹</button>
+                        <button class="active" onclick="changePage(1)">1</button>
+                        <button onclick="changePage(2)">2</button>
+                        <button onclick="changePage(2)">›</button>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </section>
+
+
             </div>
         </div>
+
+
+
+
+
+
+
 
         <!-- =====================================================
         MODAL: EDITAR / CREAR HABITACIÓN
@@ -208,7 +329,7 @@
 
                         <div class="form-group">
                             <label for="tipo" class="form-label">Tipo de reserva</label>
-                            <select id="tipo" name="tipo" class="form-control">
+                            <select id="tipo" name="tipo" class="form-control" required>
                                 <option value="Reserva estándar" selected>Reserva estándar</option>
                                 <option value="Reserva con desayuno">Reserva con desayuno</option>
                                 <option value="Reserva no reembolsable">Reserva no reembolsable</option>
@@ -245,8 +366,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="capacidad" class="form-label">Capacidad</label>
-                            <input id="capacidad" name="capacidad" type="number" class="form-control" value=""
+                            <label for="capacidad" class="form-label">Habitantes</label>
+                            <input id="capacidad" name="capacidad" type="number" min="1" class="form-control" value=""
                                 placeholder="Cantidad de Personas" required>
                         </div>
 
@@ -262,6 +383,10 @@
                     </div>
 
                     <div class="modal-footer">
+                        <button type="button" class="btn-secondary" id="deleteModalButton">
+                            Eliminar Habitacion
+                        </button>
+
                         <button type="button" class="btn-secondary" id="cancelAddModal">
                             Cancelar
                         </button>
@@ -304,6 +429,8 @@
     <script src="js/rooms.js"></script>
     <script src="js/login.js"></script>
     <script src="js/welcome-modal.js"></script>
+    <script src="./js/change-of-sections.js"></script>
+    <script src="./js/section-guests.js"></script>
     <script>lucide.createIcons();</script>
 </body>
 

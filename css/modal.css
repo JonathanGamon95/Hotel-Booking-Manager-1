@@ -1,7 +1,14 @@
-/* modal.css */
 /* =====================================================
-    MODALS
+   MODAL.CSS
+   ORGANIZACIÓN POR COMPONENTES Y CARACTERÍSTICAS
 ===================================================== */
+
+
+/* =====================================================
+   1. MODALES GENERALES
+   Overlay, fondo, posicionamiento y estados de apertura.
+===================================================== */
+
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -24,6 +31,12 @@
     pointer-events: auto;
 }
 
+
+/* =====================================================
+   2. ESTRUCTURA DEL MODAL
+   Contenedor principal y tarjeta del modal.
+===================================================== */
+
 .modal-card {
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -40,6 +53,12 @@
     transform: translateY(0);
 }
 
+
+/* =====================================================
+   3. ENCABEZADO DEL MODAL
+   Título y botón para cerrar.
+===================================================== */
+
 .modal-header {
     display: flex;
     justify-content: space-between;
@@ -52,6 +71,11 @@
     font-weight: 700;
     color: #0F172A;
 }
+
+
+/* =====================================================
+   4. BOTÓN DE CIERRE DEL MODAL
+===================================================== */
 
 .modal-close {
     background: transparent;
@@ -66,7 +90,12 @@
     background-color: var(--bg-gray-light);
 }
 
-/* Form Layout */
+
+/* =====================================================
+   5. FORMULARIOS
+   Distribución de campos y grupos de formulario.
+===================================================== */
+
 .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -82,6 +111,12 @@
 .form-group.full-width {
     grid-column: span 2;
 }
+
+
+/* =====================================================
+   6. ETIQUETAS Y CAMPOS DE ENTRADA
+   Labels, inputs, textarea y estados de enfoque.
+===================================================== */
 
 .form-label {
     font-size: 0.8rem;
@@ -111,12 +146,26 @@ textarea.form-control {
     min-height: 70px;
 }
 
+
+/* =====================================================
+   7. PIE DEL MODAL
+   Contenedor de botones y acciones.
+===================================================== */
+
 .modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
     margin-top: 24px;
 }
+
+
+/* =====================================================
+   8. BOTONES DE ACCIÓN
+   Botón secundario y botón de acción destructiva.
+===================================================== */
+
+/* Botón secundario */
 
 .btn-secondary {
     background-color: #FFF;
@@ -134,6 +183,9 @@ textarea.form-control {
     background-color: var(--bg-gray-light);
 }
 
+
+/* Botón de peligro / eliminación */
+
 .btn-danger {
     background-color: var(--color-red);
     color: #FFF;
@@ -150,11 +202,21 @@ textarea.form-control {
     background-color: #DC2626;
 }
 
-/* Delete Confirmation Modal Specifics */
+
+/* =====================================================
+   9. MODAL DE CONFIRMACIÓN DE ELIMINACIÓN
+   Contenido, icono, título y descripción.
+===================================================== */
+
+/* Contenedor del contenido */
+
 .delete-content {
     text-align: center;
     padding: 12px 0 20px 0;
 }
+
+
+/* Icono de eliminación */
 
 .delete-icon-wrapper {
     width: 48px;
@@ -168,12 +230,18 @@ textarea.form-control {
     margin: 0 auto 16px auto;
 }
 
+
+/* Título de eliminación */
+
 .delete-title {
     font-size: 1.1rem;
     font-weight: 700;
     color: #0F172A;
     margin-bottom: 6px;
 }
+
+
+/* Descripción de eliminación */
 
 .delete-subtitle {
     font-size: 0.85rem;
@@ -182,11 +250,11 @@ textarea.form-control {
 
 
 
-/* mensaje inicio */
-
 /* =====================================================
-    MODAL INFORMATIVO AUTO-OPEN (MINIMALISTA & RESPONSIVE)
+   10. MODAL DE BIENVENIDA
+   Overlay, fondo, posicionamiento y visibilidad.
 ===================================================== */
+
 .welcome-modal-overlay {
     position: fixed;
     top: 0;
@@ -211,6 +279,12 @@ textarea.form-control {
     visibility: visible;
 }
 
+
+/* =====================================================
+   11. TARJETA DEL MODAL DE BIENVENIDA
+   Contenedor, dimensiones, apariencia y animación.
+===================================================== */
+
 .welcome-modal-card {
     background: #ffffff;
     width: 100%;
@@ -227,6 +301,12 @@ textarea.form-control {
     transform: translateY(0) scale(1);
 }
 
+
+/* =====================================================
+   12. CONTENIDO DEL MODAL DE BIENVENIDA
+   Títulos y párrafos informativos.
+===================================================== */
+
 .welcome-modal-body h3 {
     margin: 0 0 8px 0;
     font-size: 1.25rem;
@@ -241,10 +321,22 @@ textarea.form-control {
     line-height: 1.5;
 }
 
+
+/* =====================================================
+   13. PIE DEL MODAL DE BIENVENIDA
+   Alineación del área de acciones.
+===================================================== */
+
 .welcome-modal-footer {
     display: flex;
     justify-content: center;
 }
+
+
+/* =====================================================
+   14. BOTÓN DE CIERRE DEL MODAL DE BIENVENIDA
+   Apariencia, interacción y estados hover/active.
+===================================================== */
 
 .welcome-btn-close {
     width: 100%;
@@ -268,3 +360,8 @@ textarea.form-control {
 .welcome-btn-close:active {
     transform: scale(0.97);
 }
+
+
+/* =====================================================
+   FIN DE MODAL.CSS
+===================================================== */

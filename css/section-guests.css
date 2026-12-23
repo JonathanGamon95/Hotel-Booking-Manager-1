@@ -1,0 +1,580 @@
+/* =====================================================
+   HOJA 2 ADAPTADA A STYLE.CSS (HOJA 1)
+   Pantalla de huéspedes / visitantes
+   ===================================================== */
+
+/* No redefinir :root, *, body ni estilos globales.
+   Se reutilizan las variables de la Hoja 1. */
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+   ===================================================== */
+
+.guests-page {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: var(--text-main);
+    font-family: inherit;
+}
+
+/* =====================================================
+   TÍTULOS
+   ===================================================== */
+
+.guests-page .eyebrow {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 10px;
+}
+
+.guests-page .page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.guests-page .subtitle {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   TOOLBAR
+   ===================================================== */
+
+.guests-page .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 10px 0 0;
+    flex-wrap: wrap;
+}
+
+.guests-page .guest-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 420px;
+    min-width: 250px;
+}
+
+.guests-page .guest-search-box span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+.guests-page .guest-search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 16px 10px 42px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.guests-page .guest-search-box input:focus,
+.guests-page .filter:focus,
+.guests-page .guest-form-group input:focus,
+.guests-page .guest-form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* =====================================================
+   FILTROS
+   ===================================================== */
+
+.guests-page .filter {
+    height: 42px;
+    min-width: 170px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0 14px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.875rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+/* =====================================================
+   BOTONES PRINCIPALES
+   ===================================================== */
+
+.guests-page .primary-btn {
+    min-height: 42px;
+    padding: 10px 18px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    margin-left: auto;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.guests-page .primary-btn:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+}
+
+/* =====================================================
+   TABLA
+   ===================================================== */
+
+.guests-page .guest-table-container {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.guests-page .guest-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.guests-page table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+}
+
+.guests-page thead {
+    background-color: #f8fafc;
+}
+
+.guests-page th {
+    padding: 14px 20px;
+    color: var(--text-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-size: 0.725rem;
+    letter-spacing: 0.05em;
+}
+
+.guests-page td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.guests-page tbody tr {
+    transition: var(--transition);
+}
+
+.guests-page tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.guests-page tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =====================================================
+   INFORMACIÓN DEL HUÉSPED
+   ===================================================== */
+
+.guests-page .guest {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.guests-page .guest-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.guests-page .guest-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #0f172a;
+}
+
+.guests-page .guest-email {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-top: 5px;
+}
+
+.guests-page .companions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.guests-page .companions span:first-child {
+    font-size: 19px;
+    color: #314b7c;
+}
+
+/* =====================================================
+   BADGES
+   Se utiliza guest-badge para no interferir
+   con .badge de la Hoja 1.
+   ===================================================== */
+
+.guests-page .guest-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.775rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+.guests-page .individual {
+    background-color: var(--bg-blue-light);
+    color: #1d4ed8;
+}
+
+.guests-page .familiar {
+    background-color: var(--bg-green-light);
+    color: #15803d;
+}
+
+.guests-page .grupo {
+    background-color: #eee7ff;
+    color: #7140d7;
+}
+
+/* =====================================================
+   ACCIONES DE TABLA
+   Se utiliza guest-action-btn para no interferir
+   con .action-btn de la Hoja 1.
+   ===================================================== */
+
+.guests-page .actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.guests-page .guest-action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.guests-page .guest-action-btn:hover {
+    background-color: var(--bg-gray-light);
+    color: var(--primary);
+}
+
+.guests-page .guest-action-btn.delete {
+    color: var(--color-red);
+}
+
+.guests-page .guest-action-btn.delete:hover {
+    background-color: var(--bg-red-light);
+    color: #b91c1c;
+}
+
+/* =====================================================
+   PAGINACIÓN
+   ===================================================== */
+
+.guests-page .table-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    gap: 12px;
+}
+
+.guests-page .pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.guests-page .pagination button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-main);
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.guests-page .pagination button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.guests-page .pagination button.active {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.guests-page .pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+
+.guests-page .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.guests-page .modal-overlay.show {
+    display: flex;
+}
+
+.guests-page .modal {
+    width: 100%;
+    max-width: 470px;
+    background-color: var(--bg-card);
+    padding: 28px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    animation: guests-appear 0.2s ease;
+}
+
+@keyframes guests-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.guests-page .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.guests-page .modal-header h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.guests-page .close-btn {
+    border: none;
+    background: transparent;
+    font-size: 23px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.guests-page .close-btn:hover {
+    color: var(--color-red);
+}
+
+/* =====================================================
+   FORMULARIOS
+   ===================================================== */
+
+.guests-page .guest-form-group {
+    margin-bottom: 18px;
+}
+
+.guests-page .guest-form-group label {
+    display: block;
+    font-size: 0.825rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.guests-page .guest-form-group input,
+.guests-page .guest-form-group select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    outline: none;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.875rem;
+}
+
+.guests-page .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.guests-page .secondary-btn {
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+    cursor: pointer;
+    color: var(--text-main);
+    font-family: inherit;
+    font-weight: 500;
+}
+
+.guests-page .secondary-btn:hover {
+    background-color: var(--bg-gray-light);
+}
+
+.guests-page .modal .primary-btn {
+    min-height: 42px;
+    margin: 0;
+}
+
+/* =====================================================
+   ESTADO VACÍO
+   ===================================================== */
+
+.guests-page .empty {
+    padding: 35px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 900px) {
+    .guests-page .content {
+        padding: 24px 20px;
+    }
+
+    .guests-page .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .guests-page .guest-search-box {
+        max-width: none;
+        flex-basis: 100%;
+    }
+
+    .guests-page .guest-table-container {
+        overflow-x: auto;
+    }
+
+    .guests-page table {
+        min-width: 720px;
+    }
+}
+
+@media (max-width: 600px) {
+    .guests-page {
+        gap: 18px;
+    }
+
+    .guests-page .page-title {
+        font-size: 1.35rem;
+    }
+
+    .guests-page .subtitle {
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    .guests-page .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 35px 0 25px;
+    }
+
+    .guests-page .search-box {
+        position: relative;
+        flex: 1;
+        max-width: 550px;
+    }
+
+    .guests-page .filter {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .guests-page .primary-btn {
+        width: 100%;
+        margin: 0;
+    }
+
+    .guests-page .table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .guests-page .modal {
+        padding: 22px;
+    }
+}

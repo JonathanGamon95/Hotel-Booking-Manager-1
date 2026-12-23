@@ -2,8 +2,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Configuración del mensaje (Fácilmente modificable)
     const modalConfig = {
-        titulo: "¡Bienvenido al Panel!",
-        mensaje: "Inicia agregando habitaciones desde el botón 'Agregar habitaciones'. Luego podrás gestionar las reservas y actualizar el estado de cada habitación manualmente o seleccionar la habitacion desde el buscador.",
+        titulo: "¡Bienvenido!",
+        mensaje: "Proyecto Demostrativo | Desarrollado por Jonathan Gamon - Para comenzar, seleccioná el botón «Cargar habitaciones» para inicializar los datos del sistema. Una vez cargadas, podrás explorar y gestionar las reservas, así como consultar y actualizar la información de cada habitación. Podrás realizar estas operaciones manualmente o seleccionar una habitación específica mediante el buscador integrado.",
         botonTexto: "Entendido"
     };
 

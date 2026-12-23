@@ -13,6 +13,8 @@ const closecreateModal = document.getElementById("closecreateModal");
 const cancelDeleteModal = document.getElementById("cancelDeleteModal");
 const confirmDeleteModal = document.getElementById("confirmDeleteModal");
 
+const deleteModalButton = document.getElementById("deleteModalButton");
+
 const openMenuMobile = document.getElementById("menuToggle");
 const sidebar = document.getElementById("sidebar");
 
@@ -23,17 +25,24 @@ const sidebar = document.getElementById("sidebar");
 
 let habitacionSeleccionada = null;
 
+// Permite sincronizar la habitación seleccionada desde storage.js (por ejemplo, al abrir el modal de edición)
+window.establecerHabitacionSeleccionada = function (id) {
+    habitacionSeleccionada = id || null;
+};
+
 
 closecreateModal.addEventListener("click", () => {
     createModal.classList.remove("active");
     formulario.reset();
     habitacionEditandoId = null;
+    habitacionSeleccionada = null;
 });
 
 cancelEditModal.addEventListener("click", () => {
     createModal.classList.remove("active");
     formulario.reset();
     habitacionEditandoId = null;
+    habitacionSeleccionada = null;
 });
 
 
@@ -67,16 +76,41 @@ CONTENDOR_TABLA.addEventListener("click", function (e) {
 // Confirmar eliminación
 // =============================
 
-confirmDeleteModal.addEventListener("click", () => {
+function confirmarEliminacion() {
 
-    if (!habitacionSeleccionada) return;
+    console.log("ID al confirmar:", habitacionSeleccionada);
+
+    if (!habitacionSeleccionada) {
+        console.warn("No hay ninguna habitación seleccionada");
+        return;
+    }
 
     eliminarHabitacion(habitacionSeleccionada);
 
     deleteModal.classList.remove("active");
 
+    if (typeof createModal !== "undefined") {
+        createModal.classList.remove("active");
+    }
+
+    if (typeof formulario !== "undefined" && formulario) {
+        formulario.reset();
+    }
+
+    if (typeof habitacionEditandoId !== "undefined") {
+        habitacionEditandoId = null;
+    }
+
     habitacionSeleccionada = null;
-});
+}
+
+
+// Botón original
+confirmDeleteModal.addEventListener("click", confirmarEliminacion);
+
+
+// Nuevo botón
+deleteModalButton.addEventListener("click", confirmarEliminacion);
 
 
 // =============================
@@ -111,6 +145,7 @@ window.addEventListener("click", (e) => {
         createModal.classList.remove("active");
         formulario.reset();
         habitacionEditandoId = null;
+        habitacionSeleccionada = null;
 
     }
 

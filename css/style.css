@@ -547,3 +547,10 @@ tbody tr:last-child td {
 .action-btn:hover[data-tooltip]::after {
     opacity: 1;
 }
+
+
+
+/*SECTION CHANGE*/
+.section-hidden {
+    display: none !important;
+}

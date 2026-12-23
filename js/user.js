@@ -3,10 +3,10 @@
 // Cargar datos del usuario logueado en interfaz.html
 document.addEventListener('DOMContentLoaded', () => {
     const usuarioGuardado = localStorage.getItem('usuarioSesion');
-    
+
     if (usuarioGuardado) {
         const usuario = JSON.parse(usuarioGuardado);
-        
+
         // Elementos en interfaz.html
         const userNameElem = document.querySelector('.user-name');
         const avatarElem = document.querySelector('.user-profile .avatar');
@@ -35,10 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (logoutBtn) {
         logoutBtn.addEventListener('click', (event) => {
             event.preventDefault();
-            
+
             // Confirmación antes de redirigir
             const confirmar = confirm('¿Está seguro de que desea cerrar sesión?');
-            
+
             if (confirmar) {
                 window.location.href = 'index.html';
             }

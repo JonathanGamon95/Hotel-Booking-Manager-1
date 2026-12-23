@@ -25,6 +25,26 @@ const COSTO_ADICIONAL_TIPO = {
 };
 
 // =============================
+// Integración / Notificación de cambios
+// =============================
+
+window.ALMACEN = ALMACEN;
+window.obtenerAlmacenHabitaciones = function () {
+    return ALMACEN.map(item => ({ ...item }));
+};
+
+function notificarCambioAlmacen(accion, habitacion = null) {
+    window.dispatchEvent(new CustomEvent("almacen:actualizado", {
+        detail: {
+            accion,
+            habitacion: habitacion ? { ...habitacion } : null,
+            total: ALMACEN.length
+        }
+    }));
+}
+
+
+// =============================
 // Función de cálculo de precio
 // =============================
 
@@ -34,15 +54,28 @@ function calcularPrecioTotal() {
     const nochesVal = parseInt(formulario.noches ? formulario.noches.value : 1) || 1;
     const tipoVal = formulario.tipo ? formulario.tipo.value : "Reserva estándar";
 
-    const precioAlojamiento = PRECIO_BASE_NOCHE * nochesVal;
-    const adicional = COSTO_ADICIONAL_TIPO[tipoVal] || 0;
+    // Obtener cantidad de habitantes
+    const habitantesVal = Math.max(
+        1,
+        parseInt(formulario.capacidad?.value) || 1
+    );
 
-    const total = precioAlojamiento + adicional;
+    const precioAlojamiento = PRECIO_BASE_NOCHE * nochesVal;
+    const adicionalTipo = COSTO_ADICIONAL_TIPO[tipoVal] || 0;
+
+    // Adicional por habitantes (primer habitante incluido)
+    const adicionalHabitantes = (habitantesVal - 1) * 50;
+
+    // Calcular precio total
+    const total = precioAlojamiento + adicionalTipo + adicionalHabitantes;
+
     if (formulario.precio) {
         formulario.precio.value = total;
     }
+
     return total;
 }
+
 
 
 // =============================
@@ -173,12 +206,12 @@ function eliminarHabitacion(id) {
     if (!habitacion) return;
 
     // Restablecer únicamente los datos relacionados con la reserva
-    habitacion.tipo = "Reserva estándar";
-    habitacion.noches = 1;
+    habitacion.tipo = "Sin Reserva";
+    habitacion.noches = 0;
     habitacion.estado = "Libre";
     habitacion.huesped = "";
     habitacion.capacidad = "";
-    habitacion.precio = "100";
+    habitacion.precio = "0";
 
     // Actualizar la clase visual del estado
     habitacion.claseEstado = `badge badge-${habitacion.estado.toLowerCase()}`;
@@ -196,6 +229,8 @@ function eliminarHabitacion(id) {
     if (typeof recalcularContadoresHabitaciones === "function") {
         recalcularContadoresHabitaciones();
     }
+
+    notificarCambioAlmacen("eliminar", habitacion);
 }
 
 
@@ -209,6 +244,11 @@ function editarHabitacion(id) {
     if (!habitacion) return;
 
     habitacionEditandoId = habitacion.id;
+
+    if (typeof window.establecerHabitacionSeleccionada === "function") {
+        window.establecerHabitacionSeleccionada(habitacion.id);
+    }
+
     cargarFormularioParaEditar(habitacion);
 
     if (typeof createModal !== "undefined") {
@@ -247,6 +287,7 @@ function agregarNuevaHabitacion(datosHabitacion) {
         crearFilaHTML(habitacion)
     );
 
+    notificarCambioAlmacen("crear", habitacion);
     return true;
 }
 
@@ -304,6 +345,8 @@ function creacionTabla(e) {
             if (typeof recalcularContadoresHabitaciones === "function") {
                 recalcularContadoresHabitaciones();
             }
+
+            notificarCambioAlmacen("editar", habitacion);
         }
 
         habitacionEditandoId = null;
@@ -316,6 +359,10 @@ function creacionTabla(e) {
 
     formulario.reset();
     calcularPrecioTotal();
+
+    if (typeof window.establecerHabitacionSeleccionada === "function") {
+        window.establecerHabitacionSeleccionada(null);
+    }
 
     if (typeof createModal !== "undefined") {
         createModal.classList.remove("active");
@@ -353,10 +400,10 @@ function automaticRooms() {
 
         const datosPredeterminados = {
             numero: contadorNumeroHabitacion.toString(),
-            tipo: "Reserva estándar",
-            noches: 1,
+            tipo: "Sin Reservas",
+            noches: 0,
             capacidad: "",
-            precio: "100",
+            precio: "0",
             estado: "Libre",
             huesped: ""
         };
@@ -382,8 +429,13 @@ if (formulario) {
     }
     if (formulario.tipo) {
         formulario.tipo.addEventListener("change", calcularPrecioTotal);
+  }
+    if (formulario.capacidad) {
+        formulario.capacidad.addEventListener("input", calcularPrecioTotal);
     }
+
 }
+
 
 if (addRoomsAutomatic) {
     addRoomsAutomatic.addEventListener("click", function (e) {
